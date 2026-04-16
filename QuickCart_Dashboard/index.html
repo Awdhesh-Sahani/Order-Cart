@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QuickCart Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-danger px-3">
+        <h3 class="text-white">Martify</h3>
+
+        <div class="d-flex gap-2">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search products...">
+
+            <select id="categoryFilter" class="form-select d-none">
+      <option value="all">All Categories</option>
+    </select>
+
+            <select id="sortOption" class="form-select d-none">
+      <option value="">Sort</option>
+      <option value="low">Price Low → High</option>
+      <option value="high">Price High → Low</option>
+    </select>
+
+            <span class="badge bg-warning text-dark">
+      Cart: <span id="cartCount">0</span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- Loader -->
+    <div id="loader" class="text-center my-4">
+        <div class="spinner-border text-primary"></div>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="text-center text-danger"></div>
+
+    <!-- Products -->
+    <div class="container my-4">
+        <div class="row" id="productContainer"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="modalTitle"></h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalImage" class="img-fluid mb-2">
+                    <p id="modalDesc"></p>
+                    <p><strong>Price:</strong> ₹<span id="modalPrice"></span></p>
+                    <p><strong>Rating:</strong> <span id="modalRating"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
